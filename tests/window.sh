@@ -7,7 +7,7 @@
 # Never uses the display you are sitting at.
 set -uo pipefail
 bin=$(realpath "$1")
-shots=${2:-}
+shots=${2:+$(realpath "$2")}
 work=$(mktemp -d)
 export DISPLAY=:97 XDG_CONFIG_HOME=$work/config XDG_CACHE_HOME=$work/cache HOME=$work SHELL=/bin/bash
 unset WAYLAND_DISPLAY WAYLAND_SOCKET

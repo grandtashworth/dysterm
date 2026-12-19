@@ -13,9 +13,15 @@ failed=0
 pids=()
 trap 'kill "${pids[@]}" 2>/dev/null; wait 2>/dev/null; rm -rf "$work"' EXIT
 
-weston --backend=headless --renderer=gl --width=1280 --height=800 --socket=dysterm-test >"$work/weston.log" 2>&1 & pids+=($!)
+# Weston renamed these options in version 12.
+case "$(weston --version)" in
+  "weston "[0-9].* | "weston 1"[01].*) headless=(--backend=headless-backend.so --use-gl) ;;
+  *) headless=(--backend=headless --renderer=gl) ;;
+esac
+weston "${headless[@]}" --width=1280 --height=800 --socket=dysterm-test >"$work/weston.log" 2>&1 & pids+=($!)
 Xvfb :96 -screen 0 1280x800x24 >/dev/null 2>&1 & pids+=($!)
 for _ in $(seq 50); do [ -S "$XDG_RUNTIME_DIR/dysterm-test" ] && [ -S /tmp/.X11-unix/X96 ] && break; sleep 0.1; done
+[ -S "$XDG_RUNTIME_DIR/dysterm-test" ] || { echo "weston did not start"; cat "$work/weston.log"; exit 2; }
 
 try() {
   local name=$1; shift

@@ -22,7 +22,7 @@ jobs:
     name: Check
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    container: rust:1.85.1-trixie
+    container: rust:1.85.1-bookworm
     steps:
       - uses: actions/checkout@v7
       - uses: actions/cache@v6
