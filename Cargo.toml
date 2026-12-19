@@ -1,0 +1,128 @@
+[package]
+name = "dysterm"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "A terminal emulator drawn as a failing console in a building nobody maintains"
+repository = "https://github.com/grandtashworth/dysterm"
+publish = false
+
+[lib]
+name = "dysterm"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dysterm"
+path = "src/main.rs"
+
+[dependencies]
+alacritty_terminal = "0.26.0"
+arboard = { version = "3", default-features = false, features = ["wayland-data-control"] }
+bytemuck = { version = "1", features = ["derive"] }
+clap = { version = "4", features = ["derive"] }
+env_logger = { version = "0.11", default-features = false }
+fontdb = "0.23"
+log = "0.4"
+png = "0.17"
+pollster = "0.4"
+serde = { version = "1", features = ["derive"] }
+swash = "0.2"
+toml = "0.9"
+toml_edit = "0.23"
+unicode-width = "0.2"
+wgpu = { version = "26", default-features = false, features = ["std", "parking_lot", "vulkan", "gles", "wgsl"] }
+winit = "0.30"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = "symbols"
+
+# ---- packages ---------------------------------------------------------------
+# The window and graphics libraries are opened while running, so packaging tools
+# cannot see them in the binary. They have to be listed here by hand, in both.
+
+[package.metadata.deb]
+maintainer = "Grandt Ashworth <33803611+grandtashworth@users.noreply.github.com>"
+copyright = "2026 Grandt Ashworth"
+license-file = ["packaging/copyright", "0"]
+section = "x11"
+priority = "optional"
+extended-description = """\
+Dysterm draws a curved phosphor tube behind a steel bezel, set in concrete
+under hazard tape, and lets the machine around it fail by degrees. One dial,
+from 1 to 10, sets how badly. The text in the terminal is never touched.
+.
+It has tabs, true colour, mouse reporting, scrollback, links and live settings,
+and opens Vim or Neovim in its own colours with --edit."""
+depends = [
+    "$auto",
+    "libx11-6",
+    "libx11-xcb1",
+    "libxcb1",
+    "libxcursor1",
+    "libxi6",
+    "libxkbcommon0",
+    "libxkbcommon-x11-0",
+    "libwayland-client0",
+    "libwayland-egl1",
+    "libvulkan1",
+    "libegl1",
+]
+recommends = ["mesa-vulkan-drivers | libgl1-mesa-dri", "xdg-utils"]
+suggests = ["vim | neovim"]
+assets = [
+    ["target/release/dysterm", "usr/bin/", "755"],
+    ["packaging/dysterm.desktop", "usr/share/applications/", "644"],
+    ["packaging/icons/dysterm.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["packaging/icons/dysterm-48.png", "usr/share/icons/hicolor/48x48/apps/dysterm.png", "644"],
+    ["packaging/icons/dysterm-64.png", "usr/share/icons/hicolor/64x64/apps/dysterm.png", "644"],
+    ["packaging/icons/dysterm-128.png", "usr/share/icons/hicolor/128x128/apps/dysterm.png", "644"],
+    ["packaging/icons/dysterm-256.png", "usr/share/icons/hicolor/256x256/apps/dysterm.png", "644"],
+    ["packaging/dysterm.1", "usr/share/man/man1/", "644"],
+    ["packaging/dysterm.toml", "usr/share/doc/dysterm/examples/", "644"],
+    ["target/THIRD-PARTY.txt", "usr/share/doc/dysterm/", "644"],
+    ["README.md", "usr/share/doc/dysterm/", "644"],
+]
+
+[package.metadata.generate-rpm]
+license = "LicenseRef-All-Rights-Reserved AND OFL-1.1"
+group = "Applications/System"
+assets = [
+    { source = "target/release/dysterm", dest = "/usr/bin/dysterm", mode = "755" },
+    { source = "packaging/dysterm.desktop", dest = "/usr/share/applications/dysterm.desktop", mode = "644" },
+    { source = "packaging/icons/dysterm.svg", dest = "/usr/share/icons/hicolor/scalable/apps/dysterm.svg", mode = "644" },
+    { source = "packaging/icons/dysterm-48.png", dest = "/usr/share/icons/hicolor/48x48/apps/dysterm.png", mode = "644" },
+    { source = "packaging/icons/dysterm-64.png", dest = "/usr/share/icons/hicolor/64x64/apps/dysterm.png", mode = "644" },
+    { source = "packaging/icons/dysterm-128.png", dest = "/usr/share/icons/hicolor/128x128/apps/dysterm.png", mode = "644" },
+    { source = "packaging/icons/dysterm-256.png", dest = "/usr/share/icons/hicolor/256x256/apps/dysterm.png", mode = "644" },
+    { source = "packaging/dysterm.1", dest = "/usr/share/man/man1/dysterm.1", mode = "644", doc = true },
+    { source = "packaging/dysterm.toml", dest = "/usr/share/doc/dysterm/dysterm.toml", mode = "644", doc = true },
+    { source = "target/THIRD-PARTY.txt", dest = "/usr/share/doc/dysterm/THIRD-PARTY.txt", mode = "644", doc = true },
+    { source = "packaging/copyright", dest = "/usr/share/licenses/dysterm/copyright", mode = "644", doc = true },
+    { source = "README.md", dest = "/usr/share/doc/dysterm/README.md", mode = "644", doc = true },
+]
+
+# Named by what they provide, so this holds on any distribution that uses rpm.
+[package.metadata.generate-rpm.requires]
+"libX11.so.6()(64bit)" = "*"
+"libX11-xcb.so.1()(64bit)" = "*"
+"libxcb.so.1()(64bit)" = "*"
+"libXcursor.so.1()(64bit)" = "*"
+"libXi.so.6()(64bit)" = "*"
+"libxkbcommon.so.0()(64bit)" = "*"
+"libxkbcommon-x11.so.0()(64bit)" = "*"
+"libwayland-client.so.0()(64bit)" = "*"
+"libwayland-egl.so.1()(64bit)" = "*"
+"libvulkan.so.1()(64bit)" = "*"
+"libEGL.so.1()(64bit)" = "*"
+
+[package.metadata.generate-rpm.recommends]
+mesa-vulkan-drivers = "*"
+xdg-utils = "*"
+
+[package.metadata.generate-rpm.suggests]
+vim-enhanced = "*"

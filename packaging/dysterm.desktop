@@ -1,0 +1,21 @@
+[Desktop Entry]
+Type=Application
+Name=Dysterm
+GenericName=Terminal
+Comment=A console still running in a building nobody maintains
+Exec=dysterm
+Icon=dysterm
+Terminal=false
+Categories=System;TerminalEmulator;
+Keywords=shell;prompt;command;commandline;terminal;crt;
+StartupNotify=false
+StartupWMClass=dysterm
+Actions=new-window;edit;
+
+[Desktop Action new-window]
+Name=New Window
+Exec=dysterm
+
+[Desktop Action edit]
+Name=Open Vim
+Exec=dysterm --edit

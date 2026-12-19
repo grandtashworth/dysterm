@@ -1,0 +1,53 @@
+# Dysterm configuration. Copy to ~/.config/dysterm/dysterm.toml
+# Every value here is the default, and changes apply as soon as you save.
+
+[signal]
+# The one dial: 1 (Clean Signal) to 10 (The Oracle Answers Anyway).
+# It sets how often the console fails and how badly. Your text is never touched.
+level = 4
+# true: no motion at all. Leave it out to follow the desktop's
+# reduced-motion setting.
+# still = true
+# Frames per second while the tube is animating.
+fps = 30
+
+[tube]
+# 0.0 turns an effect off, 1.0 is as strong as it goes.
+curvature = 0.35
+bloom = 0.5
+scanlines = 0.4
+afterglow = 0.35
+grain = 0.3
+convergence = 0.25
+vignette = 0.5
+
+[font]
+# Empty uses the built-in IBM Plex Mono.
+family = ""
+size = 13.0
+line_height = 1.0
+
+[housing]
+frame = true    # concrete, hazard tape and steel bezel
+status = true   # the rack along the top, with the tabs
+plant = true    # the machine's report along the foot
+
+[terminal]
+# Program to run, with arguments. Empty uses your login shell.
+shell = []
+scrollback = 10000
+cursor = "block"    # block, beam or underline
+blink = true
+copy_on_select = true
+bold_is_bright = false
+# Editor for `dysterm --edit`. Empty looks for nvim, then vim.
+editor = []
+
+[colors]
+# Uncomment to replace any of Dystopia's colours.
+# foreground = "#b9f5c9"
+# background = "#07090a"
+# cursor = "#58ff80"
+# selection = "#145c2a"
+# ansi = ["#1b1e21", "#e0261b", "#00c437", "#c8a000", "#4f8fc0", "#a877b8", "#3fb3c4", "#a9b3a6",
+#         "#667076", "#ff6f5e", "#58ff80", "#f0a640", "#7db8e8", "#d39be0", "#5fd6e6", "#e3e7df"]

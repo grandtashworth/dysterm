@@ -1,0 +1,107 @@
+'\" t
+.TH DYSTERM 1 "" "Dysterm" "User Commands"
+.SH NAME
+dysterm \- a terminal emulator drawn as a failing console
+.SH SYNOPSIS
+.B dysterm
+.RI [ options ]
+.RB [ \-e
+.IR command " [" argument " ...]]"
+.br
+.B dysterm \-\-edit
+.RI [ file " ...]"
+.SH DESCRIPTION
+Dysterm is a terminal emulator. It draws a curved phosphor tube behind a steel
+bezel, set in concrete under hazard tape, and lets the machine around it fail by
+degrees. One dial, from 1 to 10, sets how badly.
+.PP
+Faults only touch the housing, its labels and the light on the glass. They never
+move or change the text in the terminal.
+.SH OPTIONS
+.TP
+.BR \-e ", " \-\-command " \fIcommand\fR [\fIargument\fR ...]"
+Run this instead of a shell. It takes everything after it, so put it last.
+.TP
+.BR \-\-edit " [\fIfile\fR ...]"
+Open files in Neovim or Vim, in Dysterm's colours.
+.TP
+.BR \-d ", " \-\-working\-directory " \fIdir\fR"
+Start in this directory.
+.TP
+.BR \-l ", " \-\-level " \fIn\fR"
+Set the dial for this window, 1 to 10.
+.TP
+.B \-\-still
+No motion: no grain, flicker, faults or blinking.
+.TP
+.B \-\-hold
+Keep the window open after the command ends.
+.TP
+.B \-\-fullscreen
+Start in full screen.
+.TP
+.BR \-\-config " \fIfile\fR"
+Use this config file.
+.TP
+.B \-\-print\-config
+Print the default config file and exit.
+.TP
+.BR \-\-snapshot " \fIfile\fR"
+Draw one frame to a PNG without opening a window, and exit.
+.TP
+.BR \-\-snapshot\-size " \fIW\fRx\fIH\fR"
+Size of the snapshot in pixels.
+.TP
+.BR \-\-snapshot\-after " \fIms\fR"
+How long to let the command run first.
+.TP
+.BR \-\-snapshot\-uptime " \fIseconds\fR"
+Let faults run for this long, then on to the next one.
+.TP
+.BR \-\-snapshot\-scale " \fIfactor\fR"
+Display scale of the snapshot.
+.TP
+.B \-\-snapshot\-panel
+Draw the service panel in the snapshot.
+.TP
+.BR \-h ", " \-\-help
+Print a summary of the options.
+.TP
+.BR \-V ", " \-\-version
+Print the version.
+.SH KEYS
+.TS
+lb l.
+Ctrl+Shift+C, V	Copy, paste
+Shift+Insert	Paste the selection
+Ctrl+Shift+T, W	New tab, close tab
+Ctrl+Shift+N, Q	New window, quit
+Ctrl+PgUp, PgDn	Previous, next tab
+Alt+1 to Alt+9	Go to a tab, when there is more than one
+Ctrl+Shift+Up, Down	Turn the dial
+Ctrl+Shift+P	Service panel
+Ctrl+Shift+S	Hold still
+Ctrl+plus, minus, 0	Type size
+Shift+PgUp, PgDn	Scroll
+Shift+Home, End	Scroll to the top, bottom
+F11	Full screen
+.TE
+.PP
+Double click selects a word, triple click a line, and Alt+drag a block. Hold
+Shift to select when a program has taken the mouse. Ctrl+click opens a link.
+.SH FILES
+.TP
+.I ~/.config/dysterm/dysterm.toml
+Settings. Changes take effect in open windows. The service panel writes here.
+.SH ENVIRONMENT
+.TP
+.B WGPU_BACKEND
+.BR vulkan " or " gl ,
+to choose how it draws.
+.TP
+.B RUST_LOG
+.B info
+says which graphics device is in use.
+.SH SEE ALSO
+.BR vim (1),
+.BR nvim (1)
