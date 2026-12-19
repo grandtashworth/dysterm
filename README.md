@@ -77,6 +77,9 @@ publishes a release for every `v*` tag.
 
 ## Licence
 
-No licence has been chosen for Dysterm yet, so all rights are reserved. The fonts
-inside it are under the [SIL Open Font License](assets/fonts): IBM Plex Mono,
-VT323 and Noto Sans Runic.
+Copyright 2026 Grandt Ashworth. Dysterm is free software under the
+[GNU General Public License, version 3](LICENSE), and comes with no warranty.
+
+The fonts inside it are under the [SIL Open Font License](assets/fonts): IBM Plex
+Mono, VT323 and Noto Sans Runic. The libraries it is built with keep their own
+licences, which the packages include.

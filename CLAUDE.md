@@ -58,7 +58,8 @@ These are what the program is, not preferences:
 - A new option has to be in `packaging/dysterm.1`; a test checks.
 - The window libraries are opened at run time, so no tool can find them in the binary. A new one has to be added to the `.deb` **and** `.rpm` lists in `Cargo.toml` and to `tests/installed.sh`.
 - The minimum Rust is 1.85, which holds back some crates (wgpu 26). Check before raising one.
-- Don't translate or copy code from cool-retro-term. It is GPL, and Dysterm is written from scratch.
+- Dysterm is GPL-3.0-only. A new crate has to have a licence that allows that.
+- Don't translate or copy code from cool-retro-term. Dysterm is in its spirit but is written from scratch, and the README says so.
 
 ## Releasing
 

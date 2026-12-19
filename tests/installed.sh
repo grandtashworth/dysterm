@@ -24,6 +24,8 @@ dysterm --version
 for f in applications/dysterm.desktop icons/hicolor/scalable/apps/dysterm.svg icons/hicolor/256x256/apps/dysterm.png; do
   [ -s "/usr/share/$f" ] || fail "/usr/share/$f is missing"
 done
+grep -qs "GNU General Public License" /usr/share/doc/dysterm/copyright /usr/share/licenses/dysterm/copyright ||
+  fail "the licence is missing"
 # Every library it opens while running has to have come with it.
 libraries=$(ldconfig -p)
 for lib in X11 X11-xcb Xcursor Xi xkbcommon xkbcommon-x11 wayland-client wayland-egl vulkan EGL; do

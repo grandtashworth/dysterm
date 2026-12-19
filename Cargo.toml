@@ -5,6 +5,7 @@ edition = "2024"
 rust-version = "1.85"
 description = "A terminal emulator drawn as a failing console in a building nobody maintains"
 repository = "https://github.com/grandtashworth/dysterm"
+license = "GPL-3.0-only"
 publish = false
 
 [lib]
@@ -89,7 +90,7 @@ assets = [
 ]
 
 [package.metadata.generate-rpm]
-license = "LicenseRef-All-Rights-Reserved AND OFL-1.1"
+license = "GPL-3.0-only AND OFL-1.1"
 group = "Applications/System"
 assets = [
     { source = "target/release/dysterm", dest = "/usr/bin/dysterm", mode = "755" },
@@ -102,7 +103,9 @@ assets = [
     { source = "packaging/dysterm.1", dest = "/usr/share/man/man1/dysterm.1", mode = "644", doc = true },
     { source = "packaging/dysterm.toml", dest = "/usr/share/doc/dysterm/dysterm.toml", mode = "644", doc = true },
     { source = "target/THIRD-PARTY.txt", dest = "/usr/share/doc/dysterm/THIRD-PARTY.txt", mode = "644", doc = true },
-    { source = "packaging/copyright", dest = "/usr/share/licenses/dysterm/copyright", mode = "644", doc = true },
+    # Not marked as documentation: some systems leave that out, and these must stay.
+    { source = "LICENSE", dest = "/usr/share/licenses/dysterm/LICENSE", mode = "644" },
+    { source = "packaging/copyright", dest = "/usr/share/licenses/dysterm/copyright", mode = "644" },
     { source = "README.md", dest = "/usr/share/doc/dysterm/README.md", mode = "644", doc = true },
 ]
 
