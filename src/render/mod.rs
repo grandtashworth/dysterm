@@ -109,8 +109,12 @@ pub fn connect(instance: &wgpu::Instance, surface: Option<&wgpu::Surface<'_>>) -
     pollster::block_on(async {
         let adapter = instance
             .request_adapter(&wgpu::RequestAdapterOptions {
-                // A terminal is open all day: use the efficient card.
-                power_preference: wgpu::PowerPreference::LowPower,
+                // Take the card the system puts first, which on Linux is the
+                // one the display runs on. Asking for the integrated card
+                // instead breaks a desktop whose screen is on another card:
+                // the frames cannot cross to it, and X fails with BadMatch.
+                // DRI_PRIME and MESA_VK_DEVICE_SELECT can still choose.
+                power_preference: wgpu::PowerPreference::None,
                 compatible_surface: surface,
                 force_fallback_adapter: false,
             })

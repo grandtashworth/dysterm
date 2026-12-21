@@ -99,6 +99,11 @@ Settings. Changes take effect in open windows. The service panel writes here.
 .BR vulkan " or " gl ,
 to choose how it draws.
 .TP
+.B DRI_PRIME
+.B 1
+draws on the other graphics card, on a machine with two. Without it Dysterm
+draws on the card the screen is connected to.
+.TP
 .B RUST_LOG
 .B info
 says which graphics device is in use.
