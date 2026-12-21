@@ -1,0 +1,25 @@
+Package: dysterm
+Architecture: amd64
+Version: 0.1.1-1
+Priority: optional
+Section: x11
+Maintainer: Grandt Ashworth <33803611+grandtashworth@users.noreply.github.com>
+Installed-Size: 13525
+Depends: libc6 (>= 2.29), libegl1, libvulkan1, libwayland-client0, libwayland-egl1, libx11-6, libx11-xcb1, libxcb1, libxcursor1, libxi6, libxkbcommon-x11-0, libxkbcommon0
+Recommends: mesa-vulkan-drivers | libgl1-mesa-dri, xdg-utils
+Suggests: vim | neovim
+Filename: pool/main/dysterm_0.1.1-1_amd64.deb
+Size: 3844244
+MD5sum: 40e5b5541cf8edb0974d33edc54ee401
+SHA1: 7c5ad8851bd6c991ac7e4888318b970ef6d7cdcd
+SHA256: cda44cc2b1e213f3a2c267d8806f7a94a4154ad5b5a526ba5be781ad39fb9a92
+SHA512: e1c9afa21a732c0e27eafd349f6704cb3d1e466ce8845760eec28e61f310221abd74c1c6b11ce114d5037fd49815edddf5f12e6f3cd7ff5e0af0c100749d5c59
+Homepage: https://github.com/grandtashworth/dysterm
+Description: A terminal emulator drawn as a failing console in a building nobody maintains
+ Dysterm draws a curved phosphor tube behind a steel bezel, set in concrete
+ under hazard tape, and lets the machine around it fail by degrees. One dial,
+ from 1 to 10, sets how badly. The text in the terminal is never touched.
+ .
+ It has tabs, true colour, mouse reporting, scrollback, links and live settings,
+ and opens Vim or Neovim in its own colours with --edit.
+

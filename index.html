@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dysterm packages</title>
+<style>
+  body { background: #07090a; color: #e3e7df; font: 16px/1.6 ui-monospace, monospace; margin: 0; }
+  main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.5rem; }
+  h1, h2 { color: #58ff80; letter-spacing: .2em; text-transform: uppercase; font-weight: normal; }
+  h1 { font-size: 1.4rem; border-top: 6px solid; border-image: repeating-linear-gradient(45deg, #c8a000 0 10px, #151515 10px 20px) 6; padding-top: 1rem; }
+  h2 { font-size: 1rem; margin-top: 2.5rem; }
+  pre { background: #040505; border: 1px solid #343a3e; padding: 1rem; overflow-x: auto; color: #00c437; }
+  a { color: #f0a640; }
+  .dim { color: #a9b3a6; }
+</style>
+</head>
+<body>
+<main>
+<h1>Dysterm packages</h1>
+<p>Signed apt and dnf repository for <a href="https://github.com/grandtashworth/dysterm">Dysterm</a>, for 64-bit Intel and AMD machines. Now at 0.1.1-1.</p>
+<h2>Debian 12+, Ubuntu 24.04+</h2>
+<pre>sudo wget -qO /etc/apt/sources.list.d/dysterm.sources https://grandtashworth.github.io/dysterm/dysterm.sources
+sudo apt update
+sudo apt install dysterm</pre>
+<h2>Fedora</h2>
+<pre>sudo curl -fsSLo /etc/yum.repos.d/dysterm.repo https://grandtashworth.github.io/dysterm/dysterm.repo
+sudo dnf install dysterm</pre>
+<p class="dim">Signing key: <a href="dysterm.asc">dysterm.asc</a>, fingerprint 3EAEFD3D75E648D94BCD0E57A115D726212F1A83.</p>
+</main>
+</body>
+</html>

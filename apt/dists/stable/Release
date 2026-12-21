@@ -1,0 +1,19 @@
+Architectures: amd64
+Codename: stable
+Components: main
+Date: Mon, 21 Dec 2026 22:34:33 +0000
+Label: Dysterm
+Origin: Dysterm
+Suite: stable
+MD5Sum:
+ 282fb365a940a9b53d633017d48c2284             1313 main/binary-amd64/Packages
+ 46a441ab0dc54347b918fe2ea09716ce              840 main/binary-amd64/Packages.gz
+SHA1:
+ 4521d7ee4fb5ed8c83883de1c6f84bdf122a91e3             1313 main/binary-amd64/Packages
+ de73c55e745c282ecda0d2d6630631e288008c97              840 main/binary-amd64/Packages.gz
+SHA256:
+ 53b899a40ce5b8b540718e0b0200b764a49a27c91ecdd4bbafcf4fa6eb5cb1ce             1313 main/binary-amd64/Packages
+ 0a831c92e438157951fd6d30f1405b508900c25b1076ef32835f98b91166d039              840 main/binary-amd64/Packages.gz
+SHA512:
+ 8eca9cee41d91f96c230d3bf602723b660dbf23223b36aa17d7b8c67fc9d30c1b7782c13fe76a3b5cd481807d766c64d1d2e2c7cd10ae1a972019c44ef9ac4c8             1313 main/binary-amd64/Packages
+ 8e97cd79ec97c1d0fc726af9f61fea192a9fa9698c5e528d5bba694285c844303615a19c008911593fe34085efe3f8f6a16e48a5107260e2fe011cbf89cffe16              840 main/binary-amd64/Packages.gz

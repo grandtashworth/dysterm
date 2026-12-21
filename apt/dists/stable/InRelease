@@ -1,0 +1,38 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: amd64
+Codename: stable
+Components: main
+Date: Mon, 21 Dec 2026 22:34:33 +0000
+Label: Dysterm
+Origin: Dysterm
+Suite: stable
+MD5Sum:
+ 282fb365a940a9b53d633017d48c2284             1313 main/binary-amd64/Packages
+ 46a441ab0dc54347b918fe2ea09716ce              840 main/binary-amd64/Packages.gz
+SHA1:
+ 4521d7ee4fb5ed8c83883de1c6f84bdf122a91e3             1313 main/binary-amd64/Packages
+ de73c55e745c282ecda0d2d6630631e288008c97              840 main/binary-amd64/Packages.gz
+SHA256:
+ 53b899a40ce5b8b540718e0b0200b764a49a27c91ecdd4bbafcf4fa6eb5cb1ce             1313 main/binary-amd64/Packages
+ 0a831c92e438157951fd6d30f1405b508900c25b1076ef32835f98b91166d039              840 main/binary-amd64/Packages.gz
+SHA512:
+ 8eca9cee41d91f96c230d3bf602723b660dbf23223b36aa17d7b8c67fc9d30c1b7782c13fe76a3b5cd481807d766c64d1d2e2c7cd10ae1a972019c44ef9ac4c8             1313 main/binary-amd64/Packages
+ 8e97cd79ec97c1d0fc726af9f61fea192a9fa9698c5e528d5bba694285c844303615a19c008911593fe34085efe3f8f6a16e48a5107260e2fe011cbf89cffe16              840 main/binary-amd64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEPq79PXXmSNlLzQ5XoRXXJiEvGoMFAmspqXkACgkQoRXXJiEv
+GoNqlBAAoZTRFs9dmRHTyVTOPsuImlUZKxroO2y8HZVjUhjF4g6vHyE06JL++Aiw
+rPX+nromxSUbi5uWJbMlbyeK4evaNcOpzpA6gOEOmBdDgRvjudiirdJiTGN7LFsh
+rWvCxAoN4hX6F07aNhOT5Tpged1HM+lNnu03nRKbsqYCRLUlYajwhWhANKrP3Ein
+0rF8gHqPCkSVmVzjo/LV7gyC5Q+M7jlMMk2neIAfTNF9oWz62HHA3eAAkaVu2SXF
+cn+S8PcRJ3pU8oSuNJBI7fsmo+WV70YBm24qnnKatmjkPzNesht/Fbr2JD7qhowC
+ynP1wV5/SRCdUNsJo7mv2/LKAljb/sRYPWEcrrygekhIBDLSWN7KLt/nQfd2HoPa
+1nTK5XzrnxM/ViUffDUdfDFAy+eHQjXR4pXNS5Wmt6bDGUwd/N5s1Agk/cIC2kyB
+66KMaR7latDuh/Y9YxO0dWlZWy02Y2tz5gZMdCzH9GD5pG4+fV5nCOpXXCPt0ivt
++sjGiRhe9G5worWVayxoL1UAkV8M8bVRiLut3jvllEtR3VW7PbuuWlIu25qfEkWp
+zgDUSOCceyLCnH88+whMZa/CqE5aKTEv1CNgOD+scX6GyQAab3Wt7uEgdVspg9HX
+2+j7CCYM7ZNphPRostLQ/DPgPFhbL+RoA8kri9lBx+2vQMZEtrc=
+=hagO
+-----END PGP SIGNATURE-----
