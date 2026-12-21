@@ -93,9 +93,54 @@ jobs:
           path: dist
           if-no-files-found: error
 
+  repository:
+    name: Repository
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container: debian:13
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: dist
+      - name: Install the repository tools
+        run: |
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+            apt-utils createrepo-c rpm gnupg >/dev/null
+      # A release is signed with the key users have. Anything else gets a new
+      # key, so the same steps are tried on every push.
+      - name: Make the repository
+        shell: bash
+        env:
+          KEY: ${{ github.ref_type == 'tag' && secrets.REPOSITORY_KEY || '' }}
+        run: |
+          GNUPGHOME=$(mktemp -d)
+          export GNUPGHOME
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            [ -n "$KEY" ] || { echo "::error::the REPOSITORY_KEY secret is not set"; exit 1; }
+            gpg --batch --import <<<"$KEY"
+            fingerprint() { awk -F: '$1 == "fpr" { print $10; exit }'; }
+            want=$(gpg --batch --show-keys --with-colons packaging/repository.asc | fingerprint)
+            have=$(gpg --batch --list-secret-keys --with-colons | fingerprint)
+            # Another key would stop every installed copy from updating.
+            [ "$want" = "$have" ] || { echo "::error::REPOSITORY_KEY is $have, not $want from packaging/repository.asc"; exit 1; }
+          else
+            gpg --batch --passphrase '' --quick-generate-key 'Dysterm test <test@invalid>' rsa4096 sign never 2>/dev/null
+          fi
+          owner=${GITHUB_REPOSITORY_OWNER,,}
+          bash packaging/repository.sh dist site "https://$owner.github.io/${GITHUB_REPOSITORY#*/}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: repository
+          path: site
+          if-no-files-found: error
+
   install:
     name: Install on ${{ matrix.image }}
-    needs: package
+    needs: [package, repository]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -108,7 +153,15 @@ jobs:
         with:
           name: packages
           path: dist
+      - uses: actions/download-artifact@v8
+        with:
+          name: repository
+          path: site
       - run: docker run --rm -v "$PWD:/src:ro" "$IMAGE" bash /src/tests/installed.sh /src/dist
+        env:
+          IMAGE: ${{ matrix.image }}
+      - name: Install from the repository
+        run: docker run --rm -v "$PWD:/src:ro" "$IMAGE" bash /src/tests/repository.sh /src/site
         env:
           IMAGE: ${{ matrix.image }}
 
@@ -126,5 +179,32 @@ jobs:
           name: packages
           path: dist
       - run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "Dysterm $GITHUB_REF_NAME" --generate-notes --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  # GitHub Pages serves the gh-pages branch. It holds only the latest release;
+  # the releases page has the others.
+  publish:
+    name: Publish the repository
+    if: github.ref_type == 'tag'
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: repository
+          path: site
+      - name: Replace the gh-pages branch
+        working-directory: site
+        run: |
+          touch .nojekyll
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -q -m "Dysterm $GITHUB_REF_NAME"
+          git push -q --force "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" gh-pages
         env:
           GH_TOKEN: ${{ github.token }}

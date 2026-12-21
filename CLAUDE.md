@@ -22,6 +22,8 @@ cargo run --example frame_cost                   # GPU time per frame
 tests/window.sh target/debug/dysterm [shots/]    # real keyboard and mouse, on Xvfb :97
 tests/wayland.sh target/debug/dysterm            # headless Wayland, and OpenGL
 packaging/build.sh                               # .deb and .rpm into dist/
+packaging/repository.sh dist site URL            # signed apt and dnf repository, with a key in GNUPGHOME
+docker run --rm -v "$PWD:/src:ro" fedora:45 bash /src/tests/repository.sh /src/site   # install from it
 ```
 
 Both window scripts make their own display and never touch the one you are using. They list the tools they need at the top; a `debian:trixie` container is the easy way to have them.
@@ -63,4 +65,6 @@ These are what the program is, not preferences:
 
 ## Releasing
 
-Set the version in `Cargo.toml`, build once so `Cargo.lock` follows, commit, then push a tag `vX.Y.Z` that matches it. The pipeline builds both packages on an old glibc, installs them on six distributions and publishes the release. If anything fails, nothing is published.
+Set the version in `Cargo.toml`, build once so `Cargo.lock` follows, commit, then push a tag `vX.Y.Z` that matches it. The pipeline builds both packages on an old glibc, makes the apt and dnf repository, installs both ways on six distributions, publishes the release, then replaces the `gh-pages` branch with the repository, which GitHub Pages serves. If anything before that fails, nothing is published.
+
+The repository is signed with the `REPOSITORY_KEY` secret, which must be the key in `packaging/repository.asc`: a release stops if it is not, since a new key would stop every installed copy from updating. Other pushes sign with a throwaway key, so `packaging/repository.sh` and `tests/repository.sh` run every time.

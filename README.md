@@ -22,13 +22,23 @@ but it is its own program and shares no code with it.
 
 ## Install
 
-Packages are on the [releases page](https://github.com/grandtashworth/dysterm/releases),
-for 64-bit Intel and AMD machines.
+There is a signed package repository for 64-bit Intel and AMD machines. Add it once,
+and Dysterm updates with the rest of the system.
 
 ```sh
-sudo apt install ./dysterm_*_amd64.deb      # Debian 12+, Ubuntu 24.04+
-sudo dnf install ./dysterm-*.x86_64.rpm     # Fedora
+# Debian 12+, Ubuntu 24.04+
+sudo wget -qO /etc/apt/sources.list.d/dysterm.sources https://grandtashworth.github.io/dysterm/dysterm.sources
+sudo apt update && sudo apt install dysterm
+
+# Fedora
+sudo curl -fsSLo /etc/yum.repos.d/dysterm.repo https://grandtashworth.github.io/dysterm/dysterm.repo
+sudo dnf install dysterm
 ```
+
+The key it is signed with is [`packaging/repository.asc`](packaging/repository.asc),
+fingerprint `3EAE FD3D 75E6 48D9 4BCD 0E57 A115 D726 212F 1A83`. The packages are also
+on the [releases page](https://github.com/grandtashworth/dysterm/releases), to install
+by hand with `sudo apt install ./dysterm_*_amd64.deb` or `sudo dnf install ./dysterm-*.x86_64.rpm`.
 
 It needs a graphics driver with Vulkan or OpenGL. Without a graphics card it still
 runs, with slower animation.
